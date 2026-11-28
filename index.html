@@ -3,1798 +3,985 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Curated Vibes // Volume 01</title>
-
-    <!-- Google Fonts: Playfair Display (Editorial Serif), Plus Jakarta Sans (Clean Body), Space Mono (Zine Stamps & Labels) -->
+    <title>Mini Zine Vol. 01</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              serif: ['"Playfair Display"', "Georgia", "serif"],
-              sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
-              mono: ['"Space Mono"', "monospace"],
-            },
-            colors: {
-              cream: "#FAF6F0",
-              paper: "#FFFDF9",
-              ink: "#2A2623",
-              muted: "#6E665F",
-              sage: "#D8E5D6",
-              sageDark: "#597556",
-              rose: "#F5D6D8",
-              roseDark: "#9E4B52",
-              butter: "#F9EDC8",
-              butterDark: "#8F7324",
-              periwinkle: "#DCE2F7",
-              periwinkleDark: "#4B5A94",
-            },
-          },
-        },
-      };
-    </script>
-
     <style>
-      /* Base Paper & Dot-Grid Aesthetic */
+      :root {
+        --bg-paper: #faf6ef;
+        --dot-color: #dfd7c8;
+        --ink: #2c2825;
+        --ink-soft: #6b625b;
+        --card-white: #fffdf9;
+        --sage: #dce7dc;
+        --sage-dark: #4f6f52;
+        --rose: #f6dfe2;
+        --rose-dark: #9c4a56;
+        --butter: #fbf0c9;
+        --periwinkle: #dfe6f6;
+        --shadow:
+          0 10px 25px -8px rgba(44, 40, 37, 0.14),
+          0 2px 6px -1px rgba(44, 40, 37, 0.06);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
       body {
-        background-color: #faf6f0;
-        background-image:
-          radial-gradient(#d5ccc0 1.15px, transparent 1.15px),
-          radial-gradient(#e5ddd2 1.15px, #faf6f0 1.15px);
-        background-size: 28px 28px;
-        background-position:
-          0 0,
-          14px 14px;
-        color: #2a2623;
+        font-family: "DM Sans", sans-serif;
+        color: var(--ink);
+        background-color: var(--bg-paper);
+        background-image: radial-gradient(
+          var(--dot-color) 1.35px,
+          transparent 1.35px
+        );
+        background-size: 22px 22px;
+        line-height: 1.6;
+        padding: 24px 16px 80px;
         overflow-x: hidden;
       }
 
-      /* Subtle tactile paper grain overlay */
-      .paper-grain {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 50;
-        opacity: 0.03;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      .zine-container {
+        max-width: 820px;
+        margin: 0 auto;
       }
 
-      /* Zine Card Hover Lift & Gentle Straighten */
-      .zine-card {
+      /* Top Control Bar */
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .issue-tag {
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: var(--card-white);
+        border: 1.5px solid var(--ink);
+        padding: 5px 12px;
+        border-radius: 999px;
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+
+      .btn-pill {
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1.5px solid var(--ink);
+        background: var(--card-white);
+        color: var(--ink);
+        cursor: pointer;
         transition:
-          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        box-shadow:
-          0 10px 25px -8px rgba(42, 38, 35, 0.1),
-          0 4px 10px -4px rgba(42, 38, 35, 0.05);
+          transform 0.15s ease,
+          background 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
       }
 
-      @media (min-width: 768px) {
-        .tilt-left {
-          transform: rotate(-1.35deg);
-        }
-        .tilt-right {
-          transform: rotate(1.25deg);
-        }
-        .tilt-slight-left {
-          transform: rotate(-0.75deg);
-        }
-        .tilt-slight-right {
-          transform: rotate(0.85deg);
-        }
-        .zine-card:hover {
-          transform: rotate(0deg) translateY(-5px) scale(1.008);
-          box-shadow:
-            0 18px 36px -10px rgba(42, 38, 35, 0.15),
-            0 6px 14px -4px rgba(42, 38, 35, 0.07);
-          z-index: 20;
-        }
+      .btn-pill:hover {
+        transform: translateY(-2px);
+        background: var(--butter);
       }
 
-      /* Translucent Washi Tape Strips */
+      .btn-pill:disabled {
+        opacity: 0.6;
+        cursor: wait;
+        transform: none;
+      }
+
+      .btn-pill.active {
+        background: var(--sage);
+      }
+
+      /* Customize Drawer */
+      .customize-drawer {
+        display: none;
+        background: var(--card-white);
+        border: 1.5px dashed var(--ink);
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .customize-drawer.open {
+        display: block;
+      }
+
+      .customize-drawer h3 {
+        font-family: "Fraunces", serif;
+        font-size: 1.1rem;
+        margin-bottom: 6px;
+      }
+
+      .customize-drawer p {
+        font-size: 0.88rem;
+        color: var(--ink-soft);
+        margin-bottom: 12px;
+      }
+
+      .drawer-grid {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .drawer-field label {
+        display: block;
+        font-size: 0.82rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .drawer-input,
+      .drawer-textarea {
+        width: 100%;
+        font-family: inherit;
+        font-size: 0.88rem;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1.5px solid var(--ink);
+        background: var(--bg-paper);
+        color: var(--ink);
+      }
+
+      .drawer-textarea {
+        min-height: 82px;
+        resize: vertical;
+      }
+
+      .drawer-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      [contenteditable="true"] {
+        outline: 2px dashed #c89d54;
+        outline-offset: 4px;
+        border-radius: 6px;
+        background: rgba(251, 240, 201, 0.35);
+      }
+
+      /* Hero Header Card */
+      .hero-note {
+        position: relative;
+        background: var(--card-white);
+        border: 1.5px solid var(--ink);
+        border-radius: 20px;
+        padding: 36px 28px 32px;
+        margin-bottom: 36px;
+        box-shadow: var(--shadow);
+        transform: rotate(-0.6deg);
+        transition: transform 0.25s ease;
+      }
+
+      .hero-note:hover {
+        transform: rotate(0deg);
+      }
+
       .washi-tape {
         position: absolute;
+        top: -13px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-2deg);
+        width: 130px;
         height: 26px;
-        width: 105px;
-        opacity: 0.85;
-        backdrop-filter: blur(1px);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-        z-index: 15;
-        pointer-events: none;
-        clip-path: polygon(
-          2% 0%,
-          98% 2%,
-          100% 15%,
-          97% 30%,
-          100% 50%,
-          98% 70%,
-          100% 88%,
-          97% 100%,
-          3% 98%,
-          0% 82%,
-          2% 62%,
-          0% 42%,
-          3% 20%
-        );
+        background: rgba(246, 223, 226, 0.88);
+        border-left: 1px dashed rgba(44, 40, 37, 0.2);
+        border-right: 1px dashed rgba(44, 40, 37, 0.2);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
       }
 
-      /* Notebook Lined Paper Effect */
-      .notebook-lines {
-        background-image: repeating-linear-gradient(
-          transparent,
-          transparent 31px,
-          #eae2d6 31px,
-          #eae2d6 32px
-        );
-        line-height: 32px;
+      .hero-kicker {
+        font-family: "Caveat", cursive;
+        font-size: 1.5rem;
+        color: var(--rose-dark);
+        margin-bottom: 4px;
       }
 
-      /* Vinyl Spin Animation */
-      @keyframes spinVinyl {
-        from {
-          transform: rotate(0deg);
+      .hero-title {
+        font-family: "Fraunces", serif;
+        font-size: clamp(1.85rem, 4vw, 2.5rem);
+        line-height: 1.15;
+        margin-bottom: 14px;
+      }
+
+      .hero-message {
+        font-size: 1.05rem;
+        color: var(--ink-soft);
+        max-width: 62ch;
+      }
+
+      /* Scrapbook Grid */
+      .board-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      @media (min-width: 700px) {
+        .board-grid {
+          grid-template-columns: 1.15fr 0.85fr;
+          align-items: start;
         }
+      }
+
+      .card {
+        position: relative;
+        background: var(--card-white);
+        border: 1.5px solid var(--ink);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+        transition: transform 0.25s ease;
+      }
+
+      .card-mixtape {
+        transform: rotate(0.5deg);
+      }
+
+      .card-mixtape:hover {
+        transform: rotate(0deg);
+      }
+
+      .card-spot {
+        background: var(--sage);
+        transform: rotate(-1deg);
+      }
+
+      .card-spot:hover {
+        transform: rotate(0deg);
+      }
+
+      .card-mood {
+        background: var(--periwinkle);
+        transform: rotate(0.8deg);
+        margin-top: 28px;
+      }
+
+      .card-mood:hover {
+        transform: rotate(0deg);
+      }
+
+      .tape-corner {
+        position: absolute;
+        top: -11px;
+        right: 24px;
+        width: 86px;
+        height: 22px;
+        background: rgba(251, 240, 201, 0.9);
+        transform: rotate(4deg);
+      }
+
+      .section-label {
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-soft);
+        margin-bottom: 6px;
+        display: block;
+      }
+
+      .card h2 {
+        font-family: "Fraunces", serif;
+        font-size: 1.45rem;
+        margin-bottom: 10px;
+      }
+
+      /* Mixtape & Vinyl */
+      .mixtape-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+
+      .vinyl-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .vinyl {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at center,
+          #f6dfe2 0 18%,
+          #2c2825 19% 100%
+        );
+        border: 2px solid var(--ink);
+        position: relative;
+        animation: spin 9s linear infinite;
+        flex-shrink: 0;
+      }
+
+      .vinyl::after {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      @keyframes spin {
         to {
           transform: rotate(360deg);
         }
       }
-      .vinyl-spinning {
-        animation: spinVinyl 4.5s linear infinite;
+
+      .mixtape-controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
       }
 
-      /* Equalizer Bars */
-      @keyframes eqBounce {
-        0%,
+      .status-pill {
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        margin-bottom: 14px;
+      }
+
+      .spotify-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .spotify-list iframe {
+        border-radius: 12px;
+        width: 100%;
+        height: 152px;
+        border: none;
+        background: #ece6dc;
+      }
+
+      .skeleton-track {
+        height: 152px;
+        border-radius: 12px;
+        background: linear-gradient(
+          90deg,
+          #efe9de 25%,
+          #f7f3eb 50%,
+          #efe9de 75%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.4s infinite;
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: 200% 0;
+        }
         100% {
-          height: 25%;
+          background-position: -200% 0;
         }
-        50% {
-          height: 95%;
-        }
-      }
-      .eq-bar {
-        animation: eqBounce 0.7s ease-in-out infinite;
-      }
-      .eq-bar:nth-child(2) {
-        animation-delay: 0.2s;
-      }
-      .eq-bar:nth-child(3) {
-        animation-delay: 0.4s;
       }
 
-      /* Floating Emoji Burst */
-      @keyframes floatUpBurst {
+      /* Polaroid Spot Card */
+      .polaroid {
+        background: var(--card-white);
+        padding: 12px 12px 18px;
+        border-radius: 12px;
+        border: 1.5px solid var(--ink);
+        margin: 14px 0 16px;
+      }
+
+      .polaroid-art {
+        height: 145px;
+        border-radius: 8px;
+        background: linear-gradient(
+          135deg,
+          #f6dfe2 0%,
+          #fbf0c9 55%,
+          #dce7dc 100%
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 12px;
+        border: 1px solid rgba(44, 40, 37, 0.12);
+      }
+
+      .polaroid-emoji {
+        font-size: 2.3rem;
+        margin-bottom: 4px;
+      }
+
+      .polaroid-caption {
+        font-family: "Caveat", cursive;
+        font-size: 1.35rem;
+        text-align: center;
+        margin-top: 10px;
+        color: var(--ink);
+      }
+
+      .pass-box {
+        display: none;
+        margin-top: 14px;
+        padding: 12px 14px;
+        background: var(--card-white);
+        border: 1.5px dashed var(--ink);
+        border-radius: 12px;
+        font-size: 0.9rem;
+      }
+
+      .pass-box.visible {
+        display: block;
+      }
+
+      /* Mood & Cat Card */
+      .meme-box {
+        background: var(--card-white);
+        border: 1.5px solid var(--ink);
+        border-radius: 14px;
+        padding: 16px;
+        text-align: center;
+        margin: 12px 0 14px;
+      }
+
+      .cat-art {
+        font-size: 2.7rem;
+        margin-bottom: 6px;
+        display: block;
+      }
+
+      .reaction-row {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .react-btn {
+        font-size: 1.15rem;
+        background: var(--card-white);
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        padding: 5px 12px;
+        cursor: pointer;
+        transition: transform 0.15s ease;
+      }
+
+      .react-btn:hover {
+        transform: scale(1.12);
+      }
+
+      .floating-emoji {
+        position: fixed;
+        font-size: 1.6rem;
+        pointer-events: none;
+        animation: floatUp 1.1s ease-out forwards;
+        z-index: 999;
+      }
+
+      @keyframes floatUp {
         0% {
           opacity: 1;
-          transform: translate(0, 0) scale(0.7) rotate(0deg);
-        }
-        60% {
-          opacity: 1;
+          transform: translateY(0) scale(0.9);
         }
         100% {
           opacity: 0;
-          transform: translate(var(--tx), var(--ty)) scale(1.35)
-            rotate(var(--rot));
+          transform: translateY(-90px) scale(1.35);
         }
       }
-      .emoji-particle {
-        position: fixed;
-        pointer-events: none;
-        z-index: 100;
-        font-size: 1.5rem;
-        animation: floatUpBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+      /* Footer Reply Box */
+      .footer-card {
+        margin-top: 32px;
+        background: var(--butter);
+        border: 1.5px solid var(--ink);
+        border-radius: 20px;
+        padding: 26px;
+        box-shadow: var(--shadow);
+        transform: rotate(-0.4deg);
       }
 
-      /* Edit Mode Highlighting */
-      body.edit-mode [data-editable] {
-        outline: 2px dashed #597556;
-        outline-offset: 4px;
-        border-radius: 6px;
-        background-color: rgba(216, 229, 214, 0.22);
-        cursor: text;
-        transition: background-color 0.2s ease;
-      }
-      body.edit-mode [data-editable]:hover,
-      body.edit-mode [data-editable]:focus {
-        background-color: rgba(249, 237, 200, 0.55);
-        outline-style: solid;
+      .footer-card h2 {
+        font-family: "Fraunces", serif;
+        font-size: 1.35rem;
+        margin-bottom: 6px;
       }
 
-      /* Custom Scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
+      .reply-form {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+        flex-wrap: wrap;
       }
-      ::-webkit-scrollbar-track {
-        background: #faf6f0;
+
+      .reply-input {
+        flex: 1;
+        min-width: 210px;
+        font-family: inherit;
+        font-size: 0.95rem;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1.5px solid var(--ink);
+        background: var(--card-white);
+        color: var(--ink);
       }
-      ::-webkit-scrollbar-thumb {
-        background: #d5ccc0;
-        border-radius: 9999px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #b8ada0;
+
+      .copy-feedback {
+        font-size: 0.85rem;
+        color: var(--sage-dark);
+        font-weight: 600;
+        margin-top: 8px;
+        min-height: 1.2em;
       }
     </style>
   </head>
-  <body
-    class="min-h-screen antialiased selection:bg-rose selection:text-ink pb-28"
-  >
-    <!-- Subtle Paper Grain Overlay -->
-    <div class="paper-grain" aria-hidden="true"></div>
-
-    <!-- Top Floating Control Bar (Edit Mode Toggle & Quick Actions) -->
-    <header class="sticky top-0 z-40 px-4 pt-3 pb-2 pointer-events-none">
-      <div
-        class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2"
-      >
-        <!-- Subtle Zine Status Pill -->
-        <div
-          class="pointer-events-auto inline-flex items-center gap-2 bg-paper/90 backdrop-blur-md border border-[#E6DDD0] px-3.5 py-1.5 rounded-full shadow-sm text-xs font-mono text-muted"
-        >
-          <span class="w-2 h-2 rounded-full bg-sageDark animate-pulse"></span>
-          <span id="modeStatusText">READER VIEW</span>
-        </div>
-
-        <!-- Edit / Customize Controls -->
-        <div class="pointer-events-auto flex items-center gap-2">
-          <button
-            id="resetBtn"
-            onclick="openResetModal()"
-            class="hidden items-center gap-1.5 bg-paper/95 hover:bg-rose/40 text-muted hover:text-ink border border-[#E6DDD0] px-3 py-1.5 rounded-full text-xs font-mono transition shadow-sm"
-            title="Reset to default template"
-          >
-            <span>↺ Reset</span>
-          </button>
-
-          <button
-            id="copyShareBtn"
-            onclick="copyZineSummary()"
-            class="inline-flex items-center gap-1.5 bg-paper/95 hover:bg-butter text-ink border border-[#E6DDD0] px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition shadow-sm"
-          >
-            <span>📋 Copy Text</span>
-          </button>
-
-          <button
-            id="toggleEditBtn"
-            onclick="toggleEditMode()"
-            class="inline-flex items-center gap-1.5 bg-ink hover:bg-[#3F3A35] text-cream px-4 py-1.5 rounded-full text-xs font-mono font-bold transition shadow-md"
-          >
-            <span id="editBtnIcon">✎</span>
-            <span id="editBtnLabel">Customize Zine</span>
-          </button>
-        </div>
+  <body>
+    <div class="zine-container">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <span class="issue-tag">Curated Zine &bull; Issue 01</span>
+        <button id="toggle-edit-btn" class="btn-pill" type="button">
+          ✨ Customize Zine
+        </button>
       </div>
 
-      <!-- Edit Mode Helper Banner -->
-      <div
-        id="editHelperBanner"
-        class="hidden max-w-5xl mx-auto mt-2 pointer-events-auto"
-      >
-        <div
-          class="bg-butter/95 border border-butterDark/30 text-ink px-4 py-2 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm"
-        >
-          <div class="flex items-center gap-2">
-            <span
-              class="font-mono font-bold uppercase tracking-wider bg-paper px-2 py-0.5 rounded-md border border-butterDark/20 text-[11px]"
-              >Edit Mode</span
-            >
-            <span
-              >Click any highlighted text, song, or caption to edit it directly.
-              Changes auto-save in your browser!</span
-            >
-          </div>
-          <button
-            onclick="toggleEditMode()"
-            class="font-mono font-bold underline hover:text-sageDark"
-          >
-            Done Editing ✓
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Main Zine Container -->
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6">
-      <!-- 1. ZINE MASTHEAD / HEADER -->
-      <section
-        class="relative bg-paper border-2 border-ink rounded-3xl p-6 sm:p-9 mb-8 sm:mb-10 shadow-[6px_6px_0px_#2A2623]"
-      >
-        <!-- Top Metadata Strip -->
-        <div
-          class="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-[#D8CFC2] pb-4 mb-5 font-mono text-xs uppercase tracking-widest text-muted"
-        >
-          <div class="flex items-center gap-2">
-            <span
-              class="bg-sage text-ink font-bold px-3 py-1 rounded-full border border-ink/15"
-              data-editable
-              data-key="issueBadge"
-              >ISSUE #01</span
-            >
-            <span data-editable data-key="zineTag">// LIMITED EDITION</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span>DATE:</span>
-            <span class="text-ink font-bold" data-editable data-key="zineDate"
-              >NOV 2026</span
-            >
-          </div>
-        </div>
-
-        <!-- Main Editorial Title & Sticker Badge -->
-        <div
-          class="flex flex-col md:flex-row md:items-end justify-between gap-6"
-        >
-          <div class="space-y-2 max-w-2xl">
-            <p
-              class="font-mono text-xs uppercase tracking-[0.2em] text-roseDark font-bold"
-              data-editable
-              data-key="mastheadEyebrow"
-            >
-              A MINI DIGITAL ZINE &amp; CURATED BOARD
-            </p>
-            <h1
-              class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.08] text-ink"
-              data-editable
-              data-key="mastheadTitle"
-            >
-              Curated Vibes
-              <span class="italic font-normal text-sageDark">//</span> Vol. 01
-            </h1>
-            <p
-              class="text-sm sm:text-base text-muted pt-1 font-sans"
-              data-editable
-              data-key="mastheadSubtitle"
-            >
-              A tiny collection of songs, good spots, and random things that
-              matched your energy.
-            </p>
-          </div>
-
-          <!-- Cute Sticker Stamp -->
-          <div class="self-start md:self-center shrink-0">
-            <div
-              class="relative inline-flex flex-col items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-butter border-2 border-ink shadow-[3px_3px_0px_#2A2623] rotate-6 hover:rotate-0 transition-transform duration-300 p-2 text-center select-none"
-            >
-              <span
-                class="text-xl sm:text-2xl leading-none mb-1"
-                data-editable
-                data-key="stickerEmoji"
-                >💿✨</span
-              >
-              <span
-                class="font-mono text-[10px] sm:text-[11px] font-bold uppercase leading-tight text-ink"
-                data-editable
-                data-key="stickerText"
-                >100% GOOD VIBES</span
-              >
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- BENTO / SCRAPBOOK MASONRY GRID -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-8 items-start">
-        <!-- LEFT COLUMN (7 cols on desktop): Note Card + Playlist Mixtape -->
-        <div class="md:col-span-7 flex flex-col gap-8">
-          <!-- 2. LITTLE NOTE CARD ("A Quick Note") -->
-          <article
-            class="zine-card tilt-slight-left relative bg-paper border border-[#E3DACD] rounded-2xl p-6 sm:p-8 pt-9"
-          >
-            <!-- Washi Tape Top Center -->
-            <div
-              class="washi-tape bg-rose -top-3 left-1/2 -translate-x-1/2 -rotate-2"
-            ></div>
-
-            <div class="flex items-center justify-between mb-4">
-              <span
-                class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider bg-rose/55 text-roseDark font-bold px-3 py-1 rounded-full"
-              >
-                <span>✉️</span>
-                <span data-editable data-key="noteBadge">A Quick Note</span>
-              </span>
-              <span class="font-mono text-xs text-muted">p. 01</span>
-            </div>
-
-            <!-- Notebook Paper Body -->
-            <div
-              class="notebook-lines rounded-xl px-4 py-2 bg-[#FFFDF8] border border-[#EFE8DC]"
-            >
-              <p
-                class="font-serif italic text-xl sm:text-2xl text-ink font-semibold mb-1"
-                data-editable
-                data-key="noteHeadline"
-              >
-                "Made this because I thought you'd appreciate the vibe."
-              </p>
-              <p
-                class="font-sans text-sm sm:text-base text-ink/90 mt-2"
-                data-editable
-                data-key="noteBody"
-              >
-                No pressure, no big reason—just stumbled across a few tracks and
-                a spot that felt super on-brand for you, so I threw them onto a
-                mini board. Hope your week is treating you well!
-              </p>
-              <div
-                class="mt-4 pt-1 flex items-center justify-end gap-2 font-serif italic text-lg text-ink"
-              >
-                <span>—</span>
-                <span data-editable data-key="noteSignature"
-                  >Your favorite DJ (arguably)</span
-                >
-              </div>
-            </div>
-          </article>
-
-          <!-- 3. SONG RECOMMENDATIONS ("On Heavy Rotation") -->
-          <article
-            class="zine-card tilt-slight-right relative bg-paper border border-[#E3DACD] rounded-2xl p-6 sm:p-8"
-          >
-            <!-- Washi Tape Top Right -->
-            <div class="washi-tape bg-periwinkle -top-3 right-8 rotate-3"></div>
-
-            <!-- Header with Spinning Vinyl & Full Playlist Link -->
-            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
-              <div>
-                <span
-                  class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider bg-periwinkle text-periwinkleDark font-bold px-3 py-1 rounded-full mb-2"
-                >
-                  <span>🎧</span>
-                  <span data-editable data-key="playlistBadge"
-                    >On Heavy Rotation</span
-                  >
-                </span>
-                <h2
-                  class="font-serif text-2xl sm:text-3xl font-bold text-ink"
-                  data-editable
-                  data-key="playlistTitle"
-                >
-                  Mini Mixtape // 5 Random Picks
-                </h2>
-                <p
-                  class="text-xs font-mono text-muted mt-1"
-                  id="poolCountSubtitle"
-                >
-                  Shuffled fresh on every visit
-                </p>
-              </div>
-
-              <!-- Interactive Vinyl Record Visual + Full Playlist Button -->
-              <div
-                class="flex items-center gap-3 bg-cream border border-[#E3DACD] px-3 py-2 rounded-2xl"
-              >
-                <div
-                  id="vinylDisc"
-                  class="relative w-11 h-11 rounded-full bg-ink flex items-center justify-center shadow-inner shrink-0 vinyl-spinning"
-                >
-                  <!-- Vinyl Grooves -->
-                  <div
-                    class="absolute inset-1.5 rounded-full border border-white/15"
-                  ></div>
-                  <div
-                    class="absolute inset-3 rounded-full border border-white/15"
-                  ></div>
-                  <!-- Center Label -->
-                  <div
-                    class="w-3.5 h-3.5 rounded-full bg-[#1DB954] border border-cream flex items-center justify-center"
-                  >
-                    <div class="w-1.5 h-1.5 rounded-full bg-ink"></div>
-                  </div>
-                </div>
-                <div class="text-xs font-mono">
-                  <a
-                    id="fullPlaylistLink"
-                    href="https://open.spotify.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 font-bold text-ink hover:text-[#15803D] underline decoration-dotted underline-offset-4 transition"
-                  >
-                    <span>Full Playlist</span>
-                    <span>↗</span>
-                  </a>
-                  <div class="text-muted text-[11px]">on Spotify</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Shuffle 5 New Tracks Action Bar -->
-            <div
-              class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-dashed border-[#E3DACD]"
-            >
-              <span class="font-mono text-[11px] text-muted">
-                Refresh page or reshuffle for 5 new tracks:
-              </span>
-              <button
-                type="button"
-                onclick="shuffleAndRenderMixtape(true)"
-                class="inline-flex items-center gap-1.5 bg-cream hover:bg-periwinkle/50 text-ink border border-[#D8CFC2] px-3 py-1.5 rounded-full font-mono text-xs font-bold transition active:scale-95 shadow-2xs"
-              >
-                <span>🔀</span>
-                <span>Shuffle 5 New Tracks</span>
-              </button>
-            </div>
-
-            <!-- 5 Random Spotify Track Embeds Container -->
-            <div id="spotifyMixtapeContainer" class="space-y-3">
-              <!-- 5 random Spotify iframes rendered here on load & shuffle -->
-            </div>
-
-            <!-- Spotify Pool Manager (Visible in Customize Mode) -->
-            <div
-              id="spotifyManagerPanel"
-              class="hidden mt-5 pt-4 border-t-2 border-dashed border-periwinkleDark/30 bg-cream/80 rounded-2xl p-4 space-y-3"
-            >
-              <div class="flex items-center justify-between gap-2">
-                <span
-                  class="font-mono text-xs font-bold uppercase tracking-wider text-periwinkleDark"
-                >
-                  🎛️ Spotify Pool Settings
-                </span>
-                <span
-                  class="font-mono text-[11px] text-muted"
-                  id="managerPoolBadge"
-                  >0 tracks in pool</span
-                >
-              </div>
-
-              <!-- Dedicated Full Playlist URL Input -->
-              <div>
-                <label
-                  for="playlistUrlInput"
-                  class="block font-mono text-[11px] text-muted mb-1"
-                >
-                  Dedicated Spotify Playlist URL (for "Full Playlist ↗" button):
-                </label>
-                <input
-                  id="playlistUrlInput"
-                  type="url"
-                  placeholder="https://open.spotify.com/playlist/..."
-                  onchange="updatePlaylistUrl(this.value)"
-                  class="w-full bg-paper border border-[#D8CFC2] rounded-xl px-3 py-2 text-xs font-mono text-ink focus:outline-none focus:border-ink"
-                />
-              </div>
-
-              <!-- Add Song Link or Track ID Input -->
-              <div>
-                <label
-                  for="newSpotifyTrackInput"
-                  class="block font-mono text-[11px] text-muted mb-1"
-                >
-                  Add a Spotify Track Link or 22-char Track ID to the random
-                  pool:
-                </label>
-                <div class="flex flex-col sm:flex-row gap-2">
-                  <input
-                    id="newSpotifyTrackInput"
-                    type="text"
-                    placeholder="Paste https://open.spotify.com/track/... or Track ID"
-                    class="flex-1 bg-paper border border-[#D8CFC2] rounded-xl px-3 py-2 text-xs font-mono text-ink focus:outline-none focus:border-ink"
-                  />
-                  <button
-                    type="button"
-                    onclick="addSpotifyTrackFromInput()"
-                    class="shrink-0 bg-periwinkleDark hover:opacity-90 text-white font-mono text-xs font-bold px-3.5 py-2 rounded-xl transition"
-                  >
-                    + Add Track
-                  </button>
-                </div>
-              </div>
-
-              <!-- Current Track IDs Chips -->
-              <div>
-                <div class="font-mono text-[11px] text-muted mb-1.5">
-                  Current Track IDs in Pool (click ✕ to remove):
-                </div>
-                <div
-                  id="trackPoolChips"
-                  class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1"
-                >
-                  <!-- Track ID pills rendered by JS -->
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- RIGHT COLUMN (5 cols on desktop): Cool Spot Polaroid + Funny Meme / Mood Card -->
-        <div class="md:col-span-5 flex flex-col gap-8">
-          <!-- 4. COOL SPOT RECOMMENDATION ("Spot You'd Love") -->
-          <article
-            class="zine-card tilt-right relative bg-paper border border-[#E3DACD] rounded-2xl p-5 sm:p-6 pb-7"
-          >
-            <!-- Washi Tape Top Left -->
-            <div class="washi-tape bg-sage -top-3 left-7 -rotate-6"></div>
-
-            <div class="flex items-center justify-between mb-3">
-              <span
-                class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider bg-sage text-sageDark font-bold px-3 py-1 rounded-full"
-              >
-                <span>📍</span>
-                <span data-editable data-key="spotBadge">Spot You'd Love</span>
-              </span>
-              <span class="font-mono text-xs text-muted">p. 03</span>
-            </div>
-
-            <!-- Polaroid Frame -->
-            <div
-              class="bg-white p-3.5 pb-5 rounded-xl border border-[#EAE2D6] shadow-sm"
-            >
-              <!-- Aesthetic Illustrated Café / Bookstore Scene (Self-contained SVG, never breaks) -->
-              <div
-                class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-[#F3ECE1] border border-[#E6DDD0] flex items-center justify-center"
-              >
-                <svg
-                  viewBox="0 0 400 300"
-                  class="w-full h-full object-cover"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <!-- Warm Sunset Wall -->
-                  <rect width="400" height="300" fill="#F6EFE4" />
-                  <!-- Arched Window -->
-                  <path
-                    d="M95 230 V115 C95 62 140 25 200 25 C260 25 305 62 305 115 V230 Z"
-                    fill="#DCE6DC"
-                    stroke="#2A2623"
-                    stroke-width="3"
-                  />
-                  <!-- Window Panes -->
-                  <line
-                    x1="200"
-                    y1="25"
-                    x2="200"
-                    y2="230"
-                    stroke="#2A2623"
-                    stroke-width="2.5"
-                  />
-                  <line
-                    x1="95"
-                    y1="135"
-                    x2="305"
-                    y2="135"
-                    stroke="#2A2623"
-                    stroke-width="2.5"
-                  />
-                  <!-- Warm Sunbeam -->
-                  <polygon
-                    points="120,230 220,55 290,230"
-                    fill="#F9EDC8"
-                    opacity="0.55"
-                  />
-                  <!-- Hanging Plant -->
-                  <line
-                    x1="145"
-                    y1="28"
-                    x2="145"
-                    y2="75"
-                    stroke="#2A2623"
-                    stroke-width="2"
-                  />
-                  <path
-                    d="M128 75 H162 L156 98 H134 Z"
-                    fill="#E39D9B"
-                    stroke="#2A2623"
-                    stroke-width="2.5"
-                  />
-                  <circle
-                    cx="132"
-                    cy="72"
-                    r="9"
-                    fill="#7B9E77"
-                    stroke="#2A2623"
-                    stroke-width="2"
-                  />
-                  <circle
-                    cx="146"
-                    cy="68"
-                    r="10"
-                    fill="#597556"
-                    stroke="#2A2623"
-                    stroke-width="2"
-                  />
-                  <circle
-                    cx="158"
-                    cy="73"
-                    r="8"
-                    fill="#7B9E77"
-                    stroke="#2A2623"
-                    stroke-width="2"
-                  />
-                  <!-- Cozy Cafe Table -->
-                  <rect
-                    x="60"
-                    y="228"
-                    width="280"
-                    height="14"
-                    rx="7"
-                    fill="#D9B99B"
-                    stroke="#2A2623"
-                    stroke-width="2.5"
-                  />
-                  <rect x="192" y="242" width="16" height="58" fill="#2A2623" />
-                  <!-- Matcha Latte Cup -->
-                  <path
-                    d="M135 194 H185 L180 228 H140 Z"
-                    fill="#FFFDF9"
-                    stroke="#2A2623"
-                    stroke-width="2.5"
-                  />
-                  <path
-                    d="M185 201 C197 201 197 219 182 219"
-                    fill="none"
-                    stroke="#2A2623"
-                    stroke-width="2.5"
-                  />
-                  <!-- Steam -->
-                  <path
-                    d="M152 184 Q147 174 153 166"
-                    fill="none"
-                    stroke="#597556"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                  />
-                  <path
-                    d="M167 184 Q172 174 166 166"
-                    fill="none"
-                    stroke="#597556"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                  />
-                  <!-- Stacked Books -->
-                  <rect
-                    x="215"
-                    y="213"
-                    width="66"
-                    height="15"
-                    rx="4"
-                    fill="#DCE2F7"
-                    stroke="#2A2623"
-                    stroke-width="2.5"
-                  />
-                  <rect
-                    x="222"
-                    y="198"
-                    width="56"
-                    height="15"
-                    rx="4"
-                    fill="#F5D6D8"
-                    stroke="#2A2623"
-                    stroke-width="2.5"
-                  />
-                  <!-- Little Sparkle -->
-                  <path
-                    d="M262 85 L265 94 L274 97 L265 100 L262 109 L259 100 L250 97 L259 94 Z"
-                    fill="#F4C95D"
-                    stroke="#2A2623"
-                    stroke-width="1.5"
-                  />
-                </svg>
-
-                <!-- Floating Vibe Check Tag -->
-                <div
-                  class="absolute bottom-2.5 left-2.5 right-2.5 flex justify-start"
-                >
-                  <span
-                    class="inline-block bg-paper/95 backdrop-blur-sm border border-ink/20 px-3 py-1 rounded-full font-mono text-[11px] font-bold text-ink shadow-sm"
-                    data-editable
-                    data-key="spotVibeTag"
-                  >
-                    ✨ 10/10 matcha &amp; golden hour lighting
-                  </span>
-                </div>
-              </div>
-
-              <!-- Polaroid Caption -->
-              <div class="pt-4 px-1">
-                <h3
-                  class="font-serif text-xl sm:text-2xl font-bold text-ink"
-                  data-editable
-                  data-key="spotName"
-                >
-                  The Corner Matcha &amp; Bookshop
-                </h3>
-                <p
-                  class="text-sm text-muted mt-1.5 leading-relaxed"
-                  data-editable
-                  data-key="spotDescription"
-                >
-                  Quiet corner tables, elite iced drinks, and indie vinyl
-                  playing in the background. Immediately thought of you when I
-                  passed by.
-                </p>
-              </div>
-            </div>
-
-            <!-- Interactive "Down to go?" Reveal Button -->
-            <div class="mt-4">
-              <button
-                id="downToGoBtn"
-                onclick="toggleSpotReveal()"
-                class="w-full py-3 px-4 rounded-xl bg-sage hover:bg-[#C8DAC5] text-ink border border-ink/20 font-mono text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition shadow-sm active:scale-[0.99]"
-              >
-                <span>🍵</span>
-                <span
-                  id="downToGoBtnText"
-                  data-editable
-                  data-key="spotButtonLabel"
-                  >Down to check it out sometime?</span
-                >
-              </button>
-
-              <!-- Hidden Screenshot-Ready Reply Card -->
-              <div
-                id="spotRevealCard"
-                class="hidden mt-3 p-4 rounded-xl bg-butter/70 border border-butterDark/30 text-center space-y-2 transition-all"
-              >
-                <p
-                  class="font-mono text-[11px] uppercase tracking-wider text-butterDark font-bold"
-                >
-                  📸 SCREENSHOT THIS &amp; SEND IT BACK
-                </p>
-                <p
-                  class="font-serif italic text-base sm:text-lg text-ink font-semibold"
-                  data-editable
-                  data-key="spotRevealMessage"
-                >
-                  "Official pass redeemable for 1 iced drink + zero small talk.
-                  My treat whenever you're free!"
-                </p>
-                <button
-                  onclick="copySpotInvite()"
-                  class="inline-flex items-center gap-1.5 bg-paper hover:bg-white text-ink border border-ink/15 px-3 py-1 rounded-full font-mono text-[11px] font-bold transition"
-                >
-                  <span id="copySpotBtnText">Copy reply text</span>
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 5. FUNNY MEME / MOOD CARD ("Current Mood") -->
-          <article
-            class="zine-card tilt-left relative bg-paper border border-[#E3DACD] rounded-2xl p-5 sm:p-6"
-          >
-            <!-- Washi Tape Top Right -->
-            <div class="washi-tape bg-butter -top-3 right-6 rotate-2"></div>
-
-            <div class="flex items-center justify-between mb-3">
-              <span
-                class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider bg-butter text-butterDark font-bold px-3 py-1 rounded-full"
-              >
-                <span>🐸</span>
-                <span data-editable data-key="moodBadge">Current Mood</span>
-              </span>
-              <span class="font-mono text-xs text-muted">p. 04</span>
-            </div>
-
-            <!-- Meme / Illustration Box -->
-            <div
-              class="rounded-xl bg-[#FAF4EB] border border-[#E8DFD1] p-4 text-center"
-            >
-              <!-- Cute Hand-Drawn Style Cat with Headphones SVG -->
-              <div
-                class="w-36 h-32 mx-auto mb-2 flex items-center justify-center"
-              >
-                <svg
-                  viewBox="0 0 200 170"
-                  class="w-full h-full"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <!-- Musical Notes -->
-                  <text
-                    x="22"
-                    y="45"
-                    font-size="18"
-                    fill="#597556"
-                    font-family="monospace"
-                  >
-                    ♪
-                  </text>
-                  <text
-                    x="165"
-                    y="38"
-                    font-size="20"
-                    fill="#9E4B52"
-                    font-family="monospace"
-                  >
-                    ♫
-                  </text>
-                  <!-- Headphone Band -->
-                  <path
-                    d="M48 92 C48 42 152 42 152 92"
-                    fill="none"
-                    stroke="#2A2623"
-                    stroke-width="6"
-                    stroke-linecap="round"
-                  />
-                  <!-- Cat Ears -->
-                  <polygon
-                    points="62,74 56,42 84,62"
-                    fill="#FFFDF9"
-                    stroke="#2A2623"
-                    stroke-width="3"
-                    stroke-linejoin="round"
-                  />
-                  <polygon
-                    points="138,74 144,42 116,62"
-                    fill="#FFFDF9"
-                    stroke="#2A2623"
-                    stroke-width="3"
-                    stroke-linejoin="round"
-                  />
-                  <!-- Cat Head -->
-                  <ellipse
-                    cx="100"
-                    cy="98"
-                    rx="46"
-                    ry="38"
-                    fill="#FFFDF9"
-                    stroke="#2A2623"
-                    stroke-width="3"
-                  />
-                  <!-- Cozy Closed Eyes -->
-                  <path
-                    d="M76 95 Q84 102 92 95"
-                    fill="none"
-                    stroke="#2A2623"
-                    stroke-width="2.8"
-                    stroke-linecap="round"
-                  />
-                  <path
-                    d="M108 95 Q116 102 124 95"
-                    fill="none"
-                    stroke="#2A2623"
-                    stroke-width="2.8"
-                    stroke-linecap="round"
-                  />
-                  <!-- Blush Cheeks -->
-                  <ellipse cx="73" cy="106" rx="7" ry="4" fill="#F5D6D8" />
-                  <ellipse cx="127" cy="106" rx="7" ry="4" fill="#F5D6D8" />
-                  <!-- Cute Cat Mouth -->
-                  <path
-                    d="M94 107 Q100 113 100 107 Q100 113 106 107"
-                    fill="none"
-                    stroke="#2A2623"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                  />
-                  <!-- Headphone Ear Cups -->
-                  <rect
-                    x="40"
-                    y="78"
-                    width="18"
-                    height="36"
-                    rx="9"
-                    fill="#DCE2F7"
-                    stroke="#2A2623"
-                    stroke-width="3"
-                  />
-                  <rect
-                    x="142"
-                    y="78"
-                    width="18"
-                    height="36"
-                    rx="9"
-                    fill="#DCE2F7"
-                    stroke="#2A2623"
-                    stroke-width="3"
-                  />
-                  <!-- Little Coffee Cup -->
-                  <rect
-                    x="84"
-                    y="132"
-                    width="32"
-                    height="26"
-                    rx="5"
-                    fill="#F9EDC8"
-                    stroke="#2A2623"
-                    stroke-width="2.5"
-                  />
-                  <text
-                    x="92"
-                    y="149"
-                    font-size="11"
-                    font-family="monospace"
-                    font-weight="bold"
-                    fill="#2A2623"
-                  >
-                    ☕
-                  </text>
-                </svg>
-              </div>
-
-              <p
-                class="font-serif italic text-lg sm:text-xl font-semibold text-ink leading-snug"
-                data-editable
-                data-key="memeCaption"
-              >
-                "Me pretending I didn't spend 20 minutes curating the exact
-                track order for this page"
-              </p>
-              <p
-                class="font-mono text-[11px] text-muted mt-2"
-                data-editable
-                data-key="memeSubcaption"
-              >
-                (it's called artistic integrity, look it up)
-              </p>
-            </div>
-
-            <!-- Send a Reaction Sticker Picker -->
-            <div class="mt-4 pt-3 border-t border-dashed border-[#E3DACD]">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs text-muted"
-                  >Vibe check reaction:</span
-                >
-                <div class="flex items-center gap-1.5" id="reactionButtons">
-                  <button
-                    onclick="triggerReaction(event, '❤️')"
-                    class="reaction-btn group relative px-2.5 py-1.5 rounded-xl bg-cream hover:bg-rose/50 border border-[#E3DACD] text-base transition active:scale-90"
-                    aria-label="React with heart"
-                  >
-                    <span>❤️</span>
-                    <span
-                      class="reaction-count font-mono text-[11px] text-muted ml-0.5"
-                      data-emoji="❤️"
-                      >1</span
-                    >
-                  </button>
-                  <button
-                    onclick="triggerReaction(event, '😂')"
-                    class="reaction-btn group relative px-2.5 py-1.5 rounded-xl bg-cream hover:bg-butter/70 border border-[#E3DACD] text-base transition active:scale-90"
-                    aria-label="React with laugh"
-                  >
-                    <span>😂</span>
-                    <span
-                      class="reaction-count font-mono text-[11px] text-muted ml-0.5"
-                      data-emoji="😂"
-                      >1</span
-                    >
-                  </button>
-                  <button
-                    onclick="triggerReaction(event, '✨')"
-                    class="reaction-btn group relative px-2.5 py-1.5 rounded-xl bg-cream hover:bg-periwinkle/60 border border-[#E3DACD] text-base transition active:scale-90"
-                    aria-label="React with sparkles"
-                  >
-                    <span>✨</span>
-                    <span
-                      class="reaction-count font-mono text-[11px] text-muted ml-0.5"
-                      data-emoji="✨"
-                      >1</span
-                    >
-                  </button>
-                  <button
-                    onclick="triggerReaction(event, '☕')"
-                    class="reaction-btn group relative px-2.5 py-1.5 rounded-xl bg-cream hover:bg-sage/60 border border-[#E3DACD] text-base transition active:scale-90"
-                    aria-label="React with coffee"
-                  >
-                    <span>☕</span>
-                    <span
-                      class="reaction-count font-mono text-[11px] text-muted ml-0.5"
-                      data-emoji="☕"
-                      >1</span
-                    >
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- 6. INTERACTIVE "ADD TO THE ZINE" / REPLY PROMPT FOOTER -->
-      <footer class="mt-10 sm:mt-12">
-        <div
-          class="relative bg-paper border-2 border-ink rounded-3xl p-6 sm:p-8 shadow-[5px_5px_0px_#2A2623]"
-        >
-          <div
-            class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
-          >
-            <div class="space-y-1.5 max-w-xl">
-              <div
-                class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-sageDark font-bold"
-              >
-                <span>📮</span>
-                <span data-editable data-key="footerEyebrow"
-                  >SUBMISSIONS OPEN FOR VOLUME 02</span
-                >
-              </div>
-              <h2
-                class="font-serif text-2xl sm:text-3xl font-bold text-ink"
-                data-editable
-                data-key="footerTitle"
-              >
-                Your turn to co-edit the next issue
-              </h2>
-              <p
-                class="text-sm text-muted"
-                data-editable
-                data-key="footerSubtitle"
-              >
-                Screenshot your favorite card on this page or drop a song rec
-                below to send back for Volume 02.
-              </p>
-            </div>
-
-            <!-- Interactive Song Rec Reply Builder -->
-            <div
-              class="w-full md:w-auto flex-1 max-w-md bg-cream border border-[#E3DACD] rounded-2xl p-4"
-            >
-              <label
-                for="replySongInput"
-                class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5"
-              >
-                Suggest a track or leave a note:
-              </label>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input
-                  id="replySongInput"
-                  type="text"
-                  placeholder="e.g. 'Pink + White' or 'let's get matcha'"
-                  class="flex-1 bg-paper border border-[#D8CFC2] rounded-xl px-3.5 py-2 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink"
-                />
-                <button
-                  onclick="generateReplyNote()"
-                  class="shrink-0 bg-ink hover:bg-[#3F3A35] text-cream font-mono text-xs font-bold px-4 py-2.5 rounded-xl transition active:scale-95"
-                >
-                  Copy Reply ✨
-                </button>
-              </div>
-              <p
-                id="replyFeedback"
-                class="hidden font-mono text-xs text-sageDark font-bold mt-2"
-              >
-                ✓ Copied to clipboard! Ready to paste in your texts.
-              </p>
-            </div>
-          </div>
-
-          <!-- Zine Colophon Bottom Line -->
-          <div
-            class="mt-6 pt-4 border-t border-dashed border-[#D8CFC2] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted"
-          >
-            <span data-editable data-key="colophonLeft"
-              >HANDCRAFTED DIGITAL ZINE // NO ALGORITHMS</span
-            >
-            <span data-editable data-key="colophonRight"
-              >MADE JUST FOR YOU ✦</span
-            >
-          </div>
-        </div>
-      </footer>
-    </main>
-
-    <!-- Toast Notification (Non-blocking alternative to alert()) -->
-    <div
-      id="toastNotification"
-      class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
-    >
-      <div
-        class="bg-ink text-cream font-mono text-xs px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-white/10"
-      >
-        <span id="toastIcon">✨</span>
-        <span id="toastMessage">Saved!</span>
-      </div>
-    </div>
-
-    <!-- Custom Reset Confirmation Modal (No confirm() used) -->
-    <div
-      id="resetModal"
-      class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4"
-    >
-      <div
-        class="bg-paper border-2 border-ink rounded-2xl max-w-sm w-full p-6 shadow-[6px_6px_0px_#2A2623] space-y-4"
-      >
-        <h3 class="font-serif text-xl font-bold text-ink">
-          Reset Zine to Default?
-        </h3>
-        <p class="text-sm text-muted">
-          This will restore all original text, songs, and notes back to the
-          starter template.
+      <!-- Customize Drawer -->
+      <div id="customize-drawer" class="customize-drawer">
+        <h3>Customize Your Zine</h3>
+        <p>
+          Click any highlighted text on the page below to edit your note or
+          hangout spot. Your live Spotify playlist loads automatically via
+          <code>/api/tracks</code>, or you can set backup links below.
         </p>
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button
-            onclick="closeResetModal()"
-            class="px-4 py-2 rounded-xl border border-[#D8CFC2] font-mono text-xs font-bold text-muted hover:text-ink"
-          >
-            Cancel
+        <div class="drawer-grid">
+          <div class="drawer-field">
+            <label for="playlist-url-input"
+              >Backup Full Spotify Playlist Link</label
+            >
+            <input
+              id="playlist-url-input"
+              class="drawer-input"
+              type="url"
+              placeholder="https://open.spotify.com/playlist/..."
+            />
+          </div>
+          <div class="drawer-field">
+            <label for="track-links-input"
+              >Backup Spotify Track Links or IDs (one per line)</label
+            >
+            <textarea
+              id="track-links-input"
+              class="drawer-textarea"
+              placeholder="Paste Spotify track links here (e.g. https://open.spotify.com/track/...)"
+            ></textarea>
+          </div>
+        </div>
+        <div class="drawer-actions">
+          <button id="save-spotify-btn" class="btn-pill" type="button">
+            💾 Save &amp; Shuffle Tracks
           </button>
-          <button
-            onclick="confirmResetZine()"
-            class="px-4 py-2 rounded-xl bg-roseDark text-white font-mono text-xs font-bold hover:opacity-90"
-          >
-            Yes, Reset
+          <button id="reset-edits-btn" class="btn-pill" type="button">
+            Reset Everything
           </button>
         </div>
       </div>
+
+      <!-- Hero Note -->
+      <header class="hero-note">
+        <div class="washi-tape"></div>
+        <div class="hero-kicker editable" data-key="kicker">
+          for your next coffee break
+        </div>
+        <h1 class="hero-title editable" data-key="title">
+          A tiny corner of the internet, curated for you.
+        </h1>
+        <p class="hero-message editable" data-key="message">
+          Made this because I thought you'd appreciate the vibe. No
+          agenda&mdash;just five random songs from a playlist that reminds me of
+          you, a spot I think you'd love, and a good-luck cat.
+        </p>
+      </header>
+
+      <!-- Main Scrapbook Grid -->
+      <main class="board-grid">
+        <!-- Left Column: Mini Mixtape (5 Random Spotify Tracks) -->
+        <section class="card card-mixtape">
+          <div class="tape-corner"></div>
+          <span class="section-label">Side A &bull; Mini Mixtape</span>
+          <div class="mixtape-header">
+            <div class="vinyl-wrap">
+              <div class="vinyl" aria-hidden="true"></div>
+              <div>
+                <h2 class="editable" data-key="mixtapeTitle">
+                  5 Random Tracks
+                </h2>
+              </div>
+            </div>
+          </div>
+          <p
+            class="editable"
+            data-key="mixtapeDesc"
+            style="
+              font-size: 0.94rem;
+              color: var(--ink-soft);
+              margin-bottom: 14px;
+            "
+          >
+            Every refresh pulls 5 random songs from the playlist. Hit shuffle
+            anytime for a fresh rotation.
+          </p>
+          <div class="mixtape-controls">
+            <button id="shuffle-btn" class="btn-pill" type="button">
+              🔀 Shuffle 5 New Tracks
+            </button>
+            <a
+              id="full-playlist-link"
+              class="btn-pill"
+              href="https://open.spotify.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ↗ Full Playlist
+            </a>
+          </div>
+          <div id="mixtape-status" class="status-pill">
+            Loading 5 random tracks from Spotify...
+          </div>
+          <div id="spotify-embeds" class="spotify-list">
+            <div class="skeleton-track"></div>
+            <div class="skeleton-track"></div>
+            <div class="skeleton-track"></div>
+          </div>
+        </section>
+
+        <!-- Right Column: Spot & Mood Card -->
+        <div>
+          <!-- Polaroid Spot Card -->
+          <section class="card card-spot">
+            <span class="section-label">Pin 01 &bull; Local Rec</span>
+            <h2 class="editable" data-key="spotTitle">A Spot You'd Love</h2>
+            <p class="editable" data-key="spotDesc" style="font-size: 0.94rem">
+              Tucked-away cafe energy, great matcha, elite pastries, and zero
+              loud music so you can actually talk.
+            </p>
+            <div class="polaroid">
+              <div class="polaroid-art">
+                <div class="polaroid-emoji">🍵</div>
+                <strong class="editable" data-key="spotName"
+                  >Corner Bookstore &amp; Matcha Bar</strong
+                >
+              </div>
+              <div class="polaroid-caption editable" data-key="spotCaption">
+                certified good vibes only
+              </div>
+            </div>
+            <button id="spot-btn" class="btn-pill" type="button">
+              Down to check it out sometime?
+            </button>
+            <div id="pass-box" class="pass-box">
+              <strong>Official Vibe Pass Unlocked 🎟️</strong><br />
+              Screenshot this &amp; text me what day works for you&mdash;first
+              drink's on me.
+            </div>
+          </section>
+
+          <!-- Mood / Cat Card -->
+          <section class="card card-mood">
+            <span class="section-label">Pin 02 &bull; Mood Check</span>
+            <h2 class="editable" data-key="moodTitle">
+              Current Brain Activity
+            </h2>
+            <div class="meme-box">
+              <span class="cat-art" aria-hidden="true">🐱🎧</span>
+              <p
+                class="editable"
+                data-key="memeText"
+                style="font-weight: 600; font-size: 0.95rem"
+              >
+                "putting on one good song and suddenly romanticizing my entire
+                Tuesday"
+              </p>
+            </div>
+            <div class="reaction-row">
+              <button class="react-btn" data-emoji="💖" type="button">
+                💖
+              </button>
+              <button class="react-btn" data-emoji="✨" type="button">
+                ✨
+              </button>
+              <button class="react-btn" data-emoji="☕" type="button">
+                ☕
+              </button>
+              <button class="react-btn" data-emoji="🎶" type="button">
+                🎶
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Footer Reply Box -->
+      <footer class="footer-card">
+        <span class="section-label">Volume 02 &bull; Your Turn</span>
+        <h2 class="editable" data-key="footerTitle">
+          Help me build the next issue
+        </h2>
+        <p
+          class="editable"
+          data-key="footerDesc"
+          style="font-size: 0.94rem; color: var(--ink-soft)"
+        >
+          Drop a song you've had on repeat lately (or a spot I need to try) and
+          copy a ready-to-send text back.
+        </p>
+        <div class="reply-form">
+          <input
+            id="reply-input"
+            class="reply-input"
+            type="text"
+            placeholder="Type a song rec or quick note..."
+          />
+          <button id="copy-reply-btn" class="btn-pill" type="button">
+            📋 Copy Reply
+          </button>
+        </div>
+        <div id="copy-feedback" class="copy-feedback"></div>
+      </footer>
     </div>
 
     <script>
-      /**
-       * =========================================================================
-       * EASY CONFIG: Paste your Spotify Playlist URL & Track IDs right here
-       * before deploying so everyone who opens your link sees your exact pool!
-       * =========================================================================
-       */
-      const SPOTIFY_CONFIG = {
-        // Link to your full dedicated Spotify playlist
-        playlistUrl: "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M",
-        // Pool of Spotify Track IDs from your playlist (5 random ones load on every refresh)
+      // Backup tracks used only if /api/tracks is offline or opened locally
+      const SPOTIFY_MIX_CONFIG = {
+        playlistUrl: "https://open.spotify.com",
         trackIds: [
-          "4cOdK2wGLETKBW3PvgPWqT",
-          "0VjIjW4GlUZ3LJ2vXO49u",
-          "7qiZfU4dY1lWllzX7mPBI",
-          "3n3Ppam7vgaVa1iaRUc9Lp",
-          "6habFhsOp2NvshLv26DqMb",
-          "2Fxmh6cbcX4tvRunGJKpn3",
-          "1BxfhYKzgTgPjUPvbfd2E1",
-          "0tgVpDi06FyKpA1z0VMD4v",
-          "5HCyWlXZPP0y6Gqq8TgA20",
-          "3DarAbFujv6eYNliUTyqtz",
+          "3n3Ppam7vgaVa1iaRUc9Lp", // Mr. Brightside - The Killers
+          "0VjIjW4G1UZ3LJ2vX049u", // Blinding Lights - The Weeknd
+          "7qiZfU4dY1lWllzX7mPBI", // Shape of You - Ed Sheeran
+          "6habFhs0p2NvshLv26DqMb", // Despacito
+          "2Fxmh6cbcX4tvRunGJKpn3", // bad guy - Billie Eilish
+          "1BxfhYKzgTgPjUPvbfd2E1", // Cruel Summer - Taylor Swift
+          "4LRPiXqCikL1N15c3yImP7", // As It Was - Harry Styles
         ],
       };
 
-      /**
-       * Default Zine State & Content
-       * Stored in localStorage so any edits persist automatically in the browser.
-       */
-      const STORAGE_KEY = "mini_digital_zine_v2";
+      const SPOTIFY_STORAGE_KEY = "mini_zine_spotify_config_v1";
+      const TEXT_STORAGE_KEY = "mini_zine_custom_text_v1";
 
-      const DEFAULT_STATE = {
-        fields: {
-          issueBadge: "ISSUE #01",
-          zineTag: "// LIMITED EDITION",
-          zineDate: "NOV 2026",
-          mastheadEyebrow: "A MINI DIGITAL ZINE & CURATED BOARD",
-          mastheadTitle:
-            'Curated Vibes <span class="italic font-normal text-sageDark">//</span> Vol. 01',
-          mastheadSubtitle:
-            "A tiny collection of songs, good spots, and random things that matched your energy.",
-          stickerEmoji: "💿✨",
-          stickerText: "100% GOOD VIBES",
-          noteBadge: "A Quick Note",
-          noteHeadline:
-            '"Made this because I thought you\'d appreciate the vibe."',
-          noteBody:
-            "No pressure, no big reason—just stumbled across a few tracks and a spot that felt super on-brand for you, so I threw them onto a mini board. Hope your week is treating you well!",
-          noteSignature: "Your favorite DJ (arguably)",
-          playlistBadge: "On Heavy Rotation",
-          playlistTitle: "Mini Mixtape // 5 Random Picks",
-          spotBadge: "Spot You'd Love",
-          spotVibeTag: "✨ 10/10 matcha & golden hour lighting",
-          spotName: "The Corner Matcha & Bookshop",
-          spotDescription:
-            "Quiet corner tables, elite iced drinks, and indie vinyl playing in the background. Immediately thought of you when I passed by.",
-          spotButtonLabel: "Down to check it out sometime?",
-          spotRevealMessage:
-            '"Official pass redeemable for 1 iced drink + zero small talk. My treat whenever you\'re free!"',
-          moodBadge: "Current Mood",
-          memeCaption:
-            '"Me pretending I didn\'t spend 20 minutes curating the exact track order for this page"',
-          memeSubcaption: "(it's called artistic integrity, look it up)",
-          footerEyebrow: "SUBMISSIONS OPEN FOR VOLUME 02",
-          footerTitle: "Your turn to co-edit the next issue",
-          footerSubtitle:
-            "Screenshot your favorite card on this page or drop a song rec below to send back for Volume 02.",
-          colophonLeft: "HANDCRAFTED DIGITAL ZINE // NO ALGORITHMS",
-          colophonRight: "MADE JUST FOR YOU ✦",
-        },
-        playlistUrl: SPOTIFY_CONFIG.playlistUrl,
-        trackIds: [...SPOTIFY_CONFIG.trackIds],
-        reactions: {
-          "❤️": 1,
-          "😂": 1,
-          "✨": 1,
-          "☕": 1,
-        },
-      };
+      const embedsContainer = document.getElementById("spotify-embeds");
+      const statusPill = document.getElementById("mixtape-status");
+      const playlistLink = document.getElementById("full-playlist-link");
+      const shuffleBtn = document.getElementById("shuffle-btn");
 
-      let zineState = loadState();
-      let isEditMode = false;
+      function extractTrackId(input) {
+        const trimmed = input.trim();
+        if (!trimmed) return null;
+        const urlMatch = trimmed.match(/track\/([a-zA-Z0-9]{22})/);
+        if (urlMatch) return urlMatch[1];
+        const uriMatch = trimmed.match(/spotify:track:([a-zA-Z0-9]{22})/);
+        if (uriMatch) return uriMatch[1];
+        if (/^[a-zA-Z0-9]{22}$/.test(trimmed)) return trimmed;
+        return null;
+      }
 
-      /**
-       * Load state safely from localStorage
-       */
-      function loadState() {
+      function getLocalSpotifyConfig() {
         try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            return {
-              fields: { ...DEFAULT_STATE.fields, ...(parsed.fields || {}) },
-              playlistUrl: parsed.playlistUrl || SPOTIFY_CONFIG.playlistUrl,
-              trackIds:
-                Array.isArray(parsed.trackIds) && parsed.trackIds.length > 0
-                  ? parsed.trackIds
-                  : [...SPOTIFY_CONFIG.trackIds],
-              reactions: {
-                ...DEFAULT_STATE.reactions,
-                ...(parsed.reactions || {}),
-              },
-            };
+          const saved = JSON.parse(
+            localStorage.getItem(SPOTIFY_STORAGE_KEY) || "null",
+          );
+          if (
+            saved &&
+            Array.isArray(saved.trackIds) &&
+            saved.trackIds.length > 0
+          ) {
+            return saved;
           }
-        } catch (e) {
-          console.warn("Could not load saved zine state:", e);
-        }
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        } catch (e) {}
+        return SPOTIFY_MIX_CONFIG;
       }
 
-      /**
-       * Persist state to localStorage
-       */
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(zineState));
-        } catch (e) {
-          console.warn("Could not save zine state:", e);
-        }
-      }
-
-      /**
-       * Hydrate all [data-editable] elements & playlist links from zineState
-       */
-      function renderFields() {
-        document.querySelectorAll("[data-editable]").forEach((el) => {
-          const key = el.getAttribute("data-key");
-          if (key && zineState.fields[key] !== undefined) {
-            if (key === "mastheadTitle") {
-              el.innerHTML = zineState.fields[key];
-            } else {
-              el.textContent = zineState.fields[key];
-            }
-          }
-        });
-
-        // Hydrate Full Playlist link and Customize input
-        const fullLinkEl = document.getElementById("fullPlaylistLink");
-        if (fullLinkEl) {
-          fullLinkEl.href = zineState.playlistUrl || "https://open.spotify.com";
-        }
-        const playlistInput = document.getElementById("playlistUrlInput");
-        if (playlistInput) {
-          playlistInput.value = zineState.playlistUrl || "";
-        }
-
-        // Hydrate reaction counts
-        document.querySelectorAll(".reaction-count").forEach((badge) => {
-          const emoji = badge.getAttribute("data-emoji");
-          if (emoji && zineState.reactions[emoji] !== undefined) {
-            badge.textContent = zineState.reactions[emoji];
-          }
-        });
-      }
-
-      /**
-       * Fisher-Yates shuffle to pick random tracks on every page load or button click
-       */
-      function shuffleArray(list) {
+      function shufflePickFive(list) {
         const arr = [...list];
         for (let i = arr.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [arr[i], arr[j]] = [arr[j], arr[i]];
         }
-        return arr;
+        return arr.slice(0, 5);
       }
 
-      /**
-       * Pick 5 random Spotify Track IDs from the pool and render compact Spotify embeds
-       */
-      function shuffleAndRenderMixtape(notify = false) {
-        const container = document.getElementById("spotifyMixtapeContainer");
-        const poolSubtitle = document.getElementById("poolCountSubtitle");
-        const pool = zineState.trackIds || [];
-
-        if (poolSubtitle) {
-          poolSubtitle.textContent = `5 random picks from ${pool.length} tracks in the playlist`;
-        }
-
-        if (!container) return;
-
-        if (pool.length === 0) {
-          container.innerHTML = `
-          <div class="p-5 rounded-2xl bg-cream border border-dashed border-[#D8CFC2] text-center text-xs font-mono text-muted">
-            No Spotify Track IDs in the pool yet. Click "Customize Zine" above to add some!
-          </div>
-        `;
-          return;
-        }
-
-        const selectedFive = shuffleArray(pool).slice(0, 5);
-
-        container.innerHTML = selectedFive
+      function renderTrackEmbeds(trackIds) {
+        embedsContainer.innerHTML = trackIds
           .map(
-            (trackId) => `
-          <div class="rounded-xl overflow-hidden bg-cream/60 border border-[#E6DDD0] shadow-2xs">
-            <iframe
-              style="border-radius:12px; display:block;"
-              src="https://open.spotify.com/embed/track/${encodeURIComponent(trackId)}?utm_source=generator"
-              width="100%"
-              height="152"
-              frameborder="0"
-              allowfullscreen=""
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-              title="Spotify track player"
-            ></iframe>
-          </div>
-        `,
-          )
-          .join("");
-
-        if (notify) {
-          showToast("🔀", "Shuffled 5 fresh tracks from your playlist!");
-        }
-      }
-
-      /**
-       * Render the Track ID chips inside the Customize Mode Spotify Pool Manager
-       */
-      function renderTrackPoolManager() {
-        const chipsContainer = document.getElementById("trackPoolChips");
-        const badge = document.getElementById("managerPoolBadge");
-        const pool = zineState.trackIds || [];
-
-        if (badge) {
-          badge.textContent = `${pool.length} track${pool.length === 1 ? "" : "s"} in pool`;
-        }
-
-        if (!chipsContainer) return;
-
-        chipsContainer.innerHTML = pool
-          .map(
-            (id, idx) => `
-          <span class="inline-flex items-center gap-1.5 bg-paper border border-[#D8CFC2] px-2.5 py-1 rounded-lg font-mono text-[11px] text-ink">
-            <span class="text-muted">${idx + 1}.</span>
-            <span>${escapeHtml(id)}</span>
-            <button
-              type="button"
-              onclick="removeSpotifyTrackId('${escapeHtml(id)}')"
-              class="text-roseDark hover:font-bold ml-0.5"
-              title="Remove track ID"
-            >✕</button>
-          </span>
-        `,
+            (id) => `
+          <iframe
+            src="https://open.spotify.com/embed/track/${encodeURIComponent(id)}?utm_source=generator"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            title="Spotify track preview"
+          ></iframe>`,
           )
           .join("");
       }
 
-      /**
-       * Extract a clean Spotify Track ID from either a full Spotify URL, URI, or raw 22-char ID
-       */
-      function extractSpotifyTrackId(rawInput) {
-        const trimmed = rawInput.trim();
-        if (!trimmed) return null;
-
-        // Match https://open.spotify.com/track/<ID>?...
-        const urlMatch = trimmed.match(
-          /spotify\.com\/(?:intl-[a-z]+\/)?track\/([a-zA-Z0-9]{22})/,
-        );
-        if (urlMatch && urlMatch[1]) return urlMatch[1];
-
-        // Match spotify:track:<ID>
-        const uriMatch = trimmed.match(/spotify:track:([a-zA-Z0-9]{22})/);
-        if (uriMatch && uriMatch[1]) return uriMatch[1];
-
-        // Match raw 22-character alphanumeric ID
-        if (/^[a-zA-Z0-9]{22}$/.test(trimmed)) return trimmed;
-
-        return null;
-      }
-
-      /**
-       * Add a new Spotify Track ID from the Customize Mode input
-       */
-      function addSpotifyTrackFromInput() {
-        const input = document.getElementById("newSpotifyTrackInput");
-        const parsedId = extractSpotifyTrackId(input.value);
-
-        if (!parsedId) {
-          showToast(
-            "⚠️",
-            "Paste a valid Spotify track link or 22-character Track ID",
-          );
-          return;
-        }
-
-        if (zineState.trackIds.includes(parsedId)) {
-          showToast("ℹ️", "That track is already in your pool!");
-          input.value = "";
-          return;
-        }
-
-        zineState.trackIds.push(parsedId);
-        saveState();
-        input.value = "";
-        renderTrackPoolManager();
-        shuffleAndRenderMixtape(false);
-        showToast("🎧", "Added track to your Spotify pool!");
-      }
-
-      /**
-       * Remove a Spotify Track ID from the pool
-       */
-      function removeSpotifyTrackId(id) {
-        zineState.trackIds = zineState.trackIds.filter((item) => item !== id);
-        saveState();
-        renderTrackPoolManager();
-        shuffleAndRenderMixtape(false);
-        showToast("🗑️", "Removed track from pool");
-      }
-
-      /**
-       * Update the dedicated full playlist URL
-       */
-      function updatePlaylistUrl(newUrl) {
-        const trimmed = newUrl.trim();
-        zineState.playlistUrl = trimmed || "https://open.spotify.com";
-        saveState();
-        const fullLinkEl = document.getElementById("fullPlaylistLink");
-        if (fullLinkEl) {
-          fullLinkEl.href = zineState.playlistUrl;
-        }
-        showToast("🔗", "Full playlist link updated!");
-      }
-
-      /**
-       * Toggle Customize / Edit Mode
-       */
-      function toggleEditMode() {
-        isEditMode = !isEditMode;
-        document.body.classList.toggle("edit-mode", isEditMode);
-
-        const editBtnLabel = document.getElementById("editBtnLabel");
-        const editBtnIcon = document.getElementById("editBtnIcon");
-        const modeStatusText = document.getElementById("modeStatusText");
-        const editHelperBanner = document.getElementById("editHelperBanner");
-        const resetBtn = document.getElementById("resetBtn");
-        const spotifyManagerPanel = document.getElementById(
-          "spotifyManagerPanel",
-        );
-
-        if (isEditMode) {
-          editBtnLabel.textContent = "Preview Zine";
-          editBtnIcon.textContent = "👀";
-          modeStatusText.textContent = "CUSTOMIZE MODE";
-          editHelperBanner.classList.remove("hidden");
-          resetBtn.classList.remove("hidden");
-          resetBtn.classList.add("inline-flex");
-          spotifyManagerPanel.classList.remove("hidden");
-          renderTrackPoolManager();
-
-          document.querySelectorAll("[data-editable]").forEach((el) => {
-            el.setAttribute("contenteditable", "true");
-          });
-          showToast("✎", "Edit mode on — customize text & Spotify tracks");
-        } else {
-          editBtnLabel.textContent = "Customize Zine";
-          editBtnIcon.textContent = "✎";
-          modeStatusText.textContent = "READER VIEW";
-          editHelperBanner.classList.add("hidden");
-          resetBtn.classList.add("hidden");
-          resetBtn.classList.remove("inline-flex");
-          spotifyManagerPanel.classList.add("hidden");
-
-          document.querySelectorAll("[data-editable]").forEach((el) => {
-            el.removeAttribute("contenteditable");
-          });
-          saveState();
-          showToast("✓", "Changes saved to your zine!");
-        }
-      }
-
-      /**
-       * Toggle the "Down to go?" Spot Invite Reveal Card
-       */
-      function toggleSpotReveal() {
-        const card = document.getElementById("spotRevealCard");
-        const isHidden = card.classList.contains("hidden");
-        card.classList.toggle("hidden");
-
-        if (isHidden) {
-          burstParticles(document.getElementById("downToGoBtn"), "🍵");
-        }
-      }
-
-      /**
-       * Emoji Reaction Button + Floating Particle Burst
-       */
-      function triggerReaction(event, emoji) {
-        zineState.reactions[emoji] = (zineState.reactions[emoji] || 0) + 1;
-        saveState();
-
-        const countEl = document.querySelector(
-          `.reaction-count[data-emoji="${emoji}"]`,
-        );
-        if (countEl) {
-          countEl.textContent = zineState.reactions[emoji];
-        }
-
-        burstParticles(event.currentTarget, emoji);
-      }
-
-      /**
-       * Create playful floating emoji particles around an element
-       */
-      function burstParticles(targetEl, emoji) {
-        const rect = targetEl.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-
-        for (let i = 0; i < 6; i++) {
-          const particle = document.createElement("span");
-          particle.className = "emoji-particle";
-          particle.textContent = emoji;
-          particle.style.left = `${centerX}px`;
-          particle.style.top = `${centerY}px`;
-
-          const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.5 - 0.25);
-          const distance = 45 + Math.random() * 45;
-          const tx = Math.cos(angle) * distance;
-          const ty = Math.sin(angle) * distance - 35;
-          const rot = Math.round(Math.random() * 60 - 30);
-
-          particle.style.setProperty("--tx", `${tx}px`);
-          particle.style.setProperty("--ty", `${ty}px`);
-          particle.style.setProperty("--rot", `${rot}deg`);
-
-          document.body.appendChild(particle);
-          setTimeout(() => particle.remove(), 1200);
-        }
-      }
-
-      /**
-       * Clipboard helper using document.execCommand('copy') for iframe compatibility
-       */
-      function copyTextToClipboard(text) {
-        const textarea = document.createElement("textarea");
-        textarea.value = text;
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
+      async function loadRandomSpotifyTracks() {
+        shuffleBtn.disabled = true;
+        statusPill.textContent = "Shuffling 5 random songs from Spotify...";
         try {
-          document.execCommand("copy");
-        } catch (err) {
-          console.warn("Copy command failed", err);
-        }
-        document.body.removeChild(textarea);
-      }
-
-      /**
-       * Copy Spot Invite Message
-       */
-      function copySpotInvite() {
-        const spotName = zineState.fields.spotName;
-        const msg = `I saw your zine 👀 Definitely down to check out ${spotName} sometime!`;
-        copyTextToClipboard(msg);
-        const btnText = document.getElementById("copySpotBtnText");
-        btnText.textContent = "Copied! ✓";
-        showToast("📸", "Reply copied! Paste it in your texts.");
-        setTimeout(() => {
-          btnText.textContent = "Copy reply text";
-        }, 2500);
-      }
-
-      /**
-       * Copy Zine Summary to Share via Text/DM
-       */
-      function copyZineSummary() {
-        const summary = [
-          `✨ ${zineState.fields.mastheadTitle.replace(/<[^>]*>/g, "")} ✨`,
-          `${zineState.fields.noteHeadline}`,
-          ``,
-          `🎧 ON HEAVY ROTATION (${zineState.trackIds.length} tracks):`,
-          `${zineState.playlistUrl}`,
-          ``,
-          `📍 SPOT YOU'D LOVE:`,
-          `${zineState.fields.spotName} — ${zineState.fields.spotDescription}`,
-        ].join("\n");
-
-        copyTextToClipboard(summary);
-        showToast("📋", "Zine summary copied to clipboard!");
-      }
-
-      /**
-       * Footer Reply Builder
-       */
-      function generateReplyNote() {
-        const input = document.getElementById("replySongInput");
-        const feedback = document.getElementById("replyFeedback");
-        const val = input.value.trim();
-
-        const replyText = val
-          ? `Loved the Vol. 01 zine! ✨ For Vol. 02, you should add: "${val}"`
-          : `Loved the Vol. 01 zine! ✨ When is Vol. 02 dropping?`;
-
-        copyTextToClipboard(replyText);
-        feedback.classList.remove("hidden");
-        showToast("📮", "Reply copied! Ready to send.");
-
-        setTimeout(() => {
-          feedback.classList.add("hidden");
-        }, 3500);
-      }
-
-      /**
-       * Reset Modal Controls
-       */
-      function openResetModal() {
-        document.getElementById("resetModal").classList.remove("hidden");
-      }
-
-      function closeResetModal() {
-        document.getElementById("resetModal").classList.add("hidden");
-      }
-
-      function confirmResetZine() {
-        localStorage.removeItem(STORAGE_KEY);
-        zineState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-        renderFields();
-        renderTrackPoolManager();
-        shuffleAndRenderMixtape(false);
-        closeResetModal();
-        showToast("↺", "Zine restored to starter template");
-      }
-
-      /**
-       * Non-blocking Toast Banner
-       */
-      let toastTimer = null;
-      function showToast(icon, message) {
-        const toast = document.getElementById("toastNotification");
-        document.getElementById("toastIcon").textContent = icon;
-        document.getElementById("toastMessage").textContent = message;
-
-        toast.classList.remove("opacity-0", "translate-y-3");
-        toast.classList.add("opacity-100", "translate-y-0");
-
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.add("opacity-0", "translate-y-3");
-          toast.classList.remove("opacity-100", "translate-y-0");
-        }, 2600);
-      }
-
-      /**
-       * Escape HTML to prevent injection when rendering track inputs
-       */
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      /**
-       * Attach auto-save listeners to all editable fields
-       */
-      function bindEditableListeners() {
-        document.querySelectorAll("[data-editable]").forEach((el) => {
-          el.addEventListener("blur", () => {
-            const key = el.getAttribute("data-key");
-            if (key) {
-              zineState.fields[key] =
-                key === "mastheadTitle" ? el.innerHTML : el.textContent;
-              saveState();
-            }
+          const response = await fetch(`/api/tracks?t=${Date.now()}`, {
+            cache: "no-store",
           });
-        });
+          if (!response.ok) {
+            throw new Error(`API status ${response.status}`);
+          }
+          const data = await response.json();
+          if (data.playlistUrl) {
+            playlistLink.href = data.playlistUrl;
+          }
+          if (Array.isArray(data.trackIds) && data.trackIds.length > 0) {
+            renderTrackEmbeds(data.trackIds);
+            statusPill.textContent = `Showing 5 random tracks out of ${data.totalTracks} songs`;
+            return;
+          }
+          throw new Error("Empty trackIds");
+        } catch (err) {
+          const localConfig = getLocalSpotifyConfig();
+          if (localConfig.playlistUrl) {
+            playlistLink.href = localConfig.playlistUrl;
+          }
+          const picked = shufflePickFive(localConfig.trackIds);
+          renderTrackEmbeds(picked);
+          statusPill.textContent = `Showing 5 random tracks from backup rotation (${localConfig.trackIds.length} songs)`;
+        } finally {
+          shuffleBtn.disabled = false;
+        }
       }
 
-      // Initialize Zine on Load
-      window.addEventListener("DOMContentLoaded", () => {
-        renderFields();
-        shuffleAndRenderMixtape(false);
-        bindEditableListeners();
+      shuffleBtn.addEventListener("click", loadRandomSpotifyTracks);
+      loadRandomSpotifyTracks();
+
+      // Interactive Spot Pass
+      const spotBtn = document.getElementById("spot-btn");
+      const passBox = document.getElementById("pass-box");
+      spotBtn.addEventListener("click", () => {
+        passBox.classList.toggle("visible");
+      });
+
+      // Floating Emoji Reactions
+      document.querySelectorAll(".react-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const emoji = btn.dataset.emoji;
+          const floater = document.createElement("span");
+          floater.className = "floating-emoji";
+          floater.textContent = emoji;
+          floater.style.left = `${e.clientX - 12}px`;
+          floater.style.top = `${e.clientY - 12}px`;
+          document.body.appendChild(floater);
+          setTimeout(() => floater.remove(), 1100);
+        });
+      });
+
+      // Copy Reply Helper
+      const copyReplyBtn = document.getElementById("copy-reply-btn");
+      const replyInput = document.getElementById("reply-input");
+      const copyFeedback = document.getElementById("copy-feedback");
+
+      copyReplyBtn.addEventListener("click", async () => {
+        const text = replyInput.value.trim();
+        const message = text
+          ? `Loved the zine! For Vol. 02 you should add: "${text}" 🎶`
+          : "Loved the zine! Definitely down to check out that spot sometime ☕";
+        try {
+          await navigator.clipboard.writeText(message);
+          copyFeedback.textContent =
+            "✅ Copied! Ready to paste into your messages.";
+        } catch {
+          copyFeedback.textContent = `Copy this: ${message}`;
+        }
+      });
+
+      // Customize Zine Mode
+      const toggleEditBtn = document.getElementById("toggle-edit-btn");
+      const customizeDrawer = document.getElementById("customize-drawer");
+      const resetEditsBtn = document.getElementById("reset-edits-btn");
+      const saveSpotifyBtn = document.getElementById("save-spotify-btn");
+      const playlistUrlInput = document.getElementById("playlist-url-input");
+      const trackLinksInput = document.getElementById("track-links-input");
+      const editables = document.querySelectorAll(".editable");
+
+      let isEditing = false;
+
+      const savedEdits = JSON.parse(
+        localStorage.getItem(TEXT_STORAGE_KEY) || "{}",
+      );
+      editables.forEach((el) => {
+        const key = el.dataset.key;
+        if (savedEdits[key]) {
+          el.textContent = savedEdits[key];
+        }
+      });
+
+      const initialSpotify = getLocalSpotifyConfig();
+      playlistUrlInput.value = initialSpotify.playlistUrl || "";
+      trackLinksInput.value = (initialSpotify.trackIds || []).join("\n");
+
+      toggleEditBtn.addEventListener("click", () => {
+        isEditing = !isEditing;
+        customizeDrawer.classList.toggle("open", isEditing);
+        toggleEditBtn.classList.toggle("active", isEditing);
+        toggleEditBtn.textContent = isEditing
+          ? "Done Editing"
+          : "✨ Customize Zine";
+        editables.forEach((el) => {
+          el.contentEditable = isEditing ? "true" : "false";
+        });
+      });
+
+      editables.forEach((el) => {
+        el.addEventListener("input", () => {
+          const current = JSON.parse(
+            localStorage.getItem(TEXT_STORAGE_KEY) || "{}",
+          );
+          current[el.dataset.key] = el.textContent;
+          localStorage.setItem(TEXT_STORAGE_KEY, JSON.stringify(current));
+        });
+      });
+
+      saveSpotifyBtn.addEventListener("click", () => {
+        const lines = trackLinksInput.value.split(/[\n,]+/);
+        const validIds = lines.map(extractTrackId).filter(Boolean);
+        const updated = {
+          playlistUrl:
+            playlistUrlInput.value.trim() || SPOTIFY_MIX_CONFIG.playlistUrl,
+          trackIds:
+            validIds.length > 0 ? validIds : SPOTIFY_MIX_CONFIG.trackIds,
+        };
+        localStorage.setItem(SPOTIFY_STORAGE_KEY, JSON.stringify(updated));
+        loadRandomSpotifyTracks();
+      });
+
+      resetEditsBtn.addEventListener("click", () => {
+        localStorage.removeItem(TEXT_STORAGE_KEY);
+        localStorage.removeItem(SPOTIFY_STORAGE_KEY);
+        location.reload();
       });
     </script>
   </body>
