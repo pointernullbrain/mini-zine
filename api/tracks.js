@@ -36,7 +36,7 @@ export default async function handler(req, res) {
 
     // 2. Fetch tracks from your public Spotify playlist (up to 100 tracks)
     const playlistResponse = await fetch(
-      `https://api.spotify.com/v1/playlists/${playlistId}/tracks?fields=items(track(id,is_local))&limit=100`,
+      `https://api.spotify.com/v1/playlists/${playlistId}/items?fields=items(item(id,is_local),track(id,is_local))&limit=100`,
       {
         headers: {
           Authorization: `Bearer ${tokenData.access_token}`,
@@ -45,6 +45,7 @@ export default async function handler(req, res) {
     );
 
     const playlistData = await playlistResponse.json();
+
     if (!playlistResponse.ok) {
       return res.status(502).json({
         error: "Failed to fetch playlist from Spotify.",
@@ -54,15 +55,9 @@ export default async function handler(req, res) {
 
     // 3. Extract valid, non-local Spotify Track IDs
     const allTrackIds = (playlistData.items || [])
-      .map((item) => item?.track)
+      .map((entry) => entry?.item || entry?.track)
       .filter((track) => track && track.id && !track.is_local)
       .map((track) => track.id);
-
-    if (allTrackIds.length === 0) {
-      return res
-        .status(404)
-        .json({ error: "No playable tracks found in playlist." });
-    }
 
     // 4. Fisher-Yates shuffle and select 5 random tracks
     for (let i = allTrackIds.length - 1; i > 0; i--) {
