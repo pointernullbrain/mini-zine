@@ -1094,7 +1094,7 @@
           <div
             class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
           >
-            <div class="space-y-1.5 max-w-xl">
+            <div class="space-y-1.5 flex-1 min-w-0">
               <div
                 class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-sageDark font-bold"
               >
@@ -1122,7 +1122,7 @@
 
             <!-- Interactive Song Rec Reply Builder -->
             <div
-              class="w-full md:w-auto flex-1 max-w-md bg-cream border border-[#E3DACD] rounded-2xl p-4"
+              class="w-full md:w-[370px] lg:w-[420px] shrink-0 bg-cream border border-[#E3DACD] rounded-2xl p-4"
             >
               <label
                 for="replySongInput"
@@ -1135,11 +1135,11 @@
                   id="replySongInput"
                   type="text"
                   placeholder="e.g. 'Pink + White' or 'let's get matcha'"
-                  class="flex-1 bg-paper border border-[#D8CFC2] rounded-xl px-3.5 py-2 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink"
+                  class="min-w-0 w-full flex-1 bg-paper border border-[#D8CFC2] rounded-xl px-3.5 py-2 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-ink"
                 />
                 <button
                   onclick="generateReplyNote()"
-                  class="shrink-0 bg-ink hover:bg-[#3F3A35] text-cream font-mono text-xs font-bold px-4 py-2.5 rounded-xl transition active:scale-95"
+                  class="shrink-0 whitespace-nowrap bg-ink hover:bg-[#3F3A35] text-cream font-mono text-xs font-bold px-4 py-2.5 rounded-xl transition active:scale-95"
                 >
                   Copy Reply ✨
                 </button>
